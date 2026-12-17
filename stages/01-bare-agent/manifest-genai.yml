@@ -1,0 +1,11 @@
+---
+# Act 2: bind gpt-oss:120b (<your-gpt-oss-plan>).
+applications:
+  - name: tanzubotdemo
+    metadata:
+      labels:
+        ai.tanzu.com/type: agent
+    buildpacks:
+      - agent_buildpack
+    services:
+      - "gpt-oss:120b"

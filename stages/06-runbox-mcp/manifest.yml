@@ -1,0 +1,23 @@
+---
+# Act 6: + Runbox tool sandbox over MCP (user-provided service tanzubotdemo-runbox); web search and commands now go through Runbox.
+applications:
+  - name: tanzubotdemo
+    metadata:
+      labels:
+        ai.tanzu.com/type: agent
+    buildpacks:
+      - agent_buildpack
+    env:
+      TANZU_AGENT_AUTH_OAUTH_SCOPES: "openid"
+      TANZU_AGENT_MEMORY_IDENTITY_MODE: "user"
+      TANZU_AGENT_MEMORY_NATIVE_TOOLS: "true"
+      TANZU_AGENT_ENABLE_MEMORY_PANEL: "true"
+      TANZU_AGENT_SHELL_ACCESS_ENABLED: "true"
+      TANZU_AGENT_FILESYSTEM_ACCESS: "read-write"
+      TANZU_AGENT_WEB_SEARCH_ENABLED: "true"
+    services:
+      - "gpt-oss:120b"
+      - "gpt-5.5"
+      - sso
+      - tanzubotdemo-agent-memory
+      - tanzubotdemo-runbox

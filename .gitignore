@@ -1,0 +1,11 @@
+# Generated A2A peer config (copy from a2a-peers.yaml.example)
+a2a-peers.yaml
+stages/*/a2a-peers.yaml
+
+# Local credentials - never commit
+*.creds.json
+creds.json
+credentials/
+
+# OS
+.DS_Store

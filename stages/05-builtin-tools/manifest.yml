@@ -1,0 +1,22 @@
+---
+# Act 5: back to the standard gpt-oss:120b (secured model unbound) and ADD gpt-5.5 (ai-models / GPT-5.5) alongside it (Acts 5-9) + built-in shell, files and web search (env flags) and skills. No Runbox yet.
+applications:
+  - name: tanzubotdemo
+    metadata:
+      labels:
+        ai.tanzu.com/type: agent
+    buildpacks:
+      - agent_buildpack
+    env:
+      TANZU_AGENT_AUTH_OAUTH_SCOPES: "openid"
+      TANZU_AGENT_MEMORY_IDENTITY_MODE: "user"
+      TANZU_AGENT_MEMORY_NATIVE_TOOLS: "true"
+      TANZU_AGENT_ENABLE_MEMORY_PANEL: "true"
+      TANZU_AGENT_SHELL_ACCESS_ENABLED: "true"
+      TANZU_AGENT_FILESYSTEM_ACCESS: "read-write"
+      TANZU_AGENT_WEB_SEARCH_ENABLED: "true"
+    services:
+      - "gpt-oss:120b"
+      - "gpt-5.5"
+      - sso
+      - tanzubotdemo-agent-memory

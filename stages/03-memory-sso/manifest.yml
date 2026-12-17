@@ -1,0 +1,18 @@
+---
+# Act 3: + Agent Memory Service and SSO (per signed-in user memory).
+applications:
+  - name: tanzubotdemo
+    metadata:
+      labels:
+        ai.tanzu.com/type: agent
+    buildpacks:
+      - agent_buildpack
+    env:
+      TANZU_AGENT_AUTH_OAUTH_SCOPES: "openid"
+      TANZU_AGENT_MEMORY_IDENTITY_MODE: "user"
+      TANZU_AGENT_MEMORY_NATIVE_TOOLS: "true"
+      TANZU_AGENT_ENABLE_MEMORY_PANEL: "true"
+    services:
+      - "gpt-oss:120b"
+      - sso
+      - tanzubotdemo-agent-memory

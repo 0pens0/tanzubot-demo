@@ -1,0 +1,4 @@
+# Copy to a2a-peers.yaml in this directory before pushing (a2a-peers.yaml is gitignored).
+peers:
+  - alias: platformagent
+    url: https://<your-platform-agent-a2a-url>

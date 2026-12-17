@@ -1,0 +1,9 @@
+---
+# Act 1: zero-code deploy. Agent Buildpack only, no services bound yet.
+applications:
+  - name: tanzubotdemo
+    metadata:
+      labels:
+        ai.tanzu.com/type: agent
+    buildpacks:
+      - agent_buildpack

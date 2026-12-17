@@ -1,0 +1,19 @@
+---
+# Act 4: swap the model for the PII-secured gpt-oss:120b (ai-models / <your-pii-secured-gpt-oss-plan>, Presidio PII policy).
+# gpt-oss:120b is unbound by demo_step.sh (manifests only add bindings).
+applications:
+  - name: tanzubotdemo
+    metadata:
+      labels:
+        ai.tanzu.com/type: agent
+    buildpacks:
+      - agent_buildpack
+    env:
+      TANZU_AGENT_AUTH_OAUTH_SCOPES: "openid"
+      TANZU_AGENT_MEMORY_IDENTITY_MODE: "user"
+      TANZU_AGENT_MEMORY_NATIVE_TOOLS: "true"
+      TANZU_AGENT_ENABLE_MEMORY_PANEL: "true"
+    services:
+      - "secured-gpt-oss:120b"
+      - sso
+      - tanzubotdemo-agent-memory
